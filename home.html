@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<style>
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: #fdf6e3;
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.box {
+    background: #fff8dc;
+    padding: 20px;
+    max-width: 90%;
+    margin: 20px auto;
+    border: 3px dashed #c49e65;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.4);
+    text-align: center;
+    position: relative;
+    transform: rotate(-1deg);
+    z-index: 2;
+}
+
+.tape {
+    position: absolute;
+    width: 50px;
+    height: 15px;
+    background: #f0e68c;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-10deg);
+    border-radius: 2px;
+}
+
+.floating-img {
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    z-index: 1;
+    width: 25%;  /* responsive width */
+    height: auto;
+    min-width: 80px;
+    max-width: 120px;
+}
+
+.floating-emoji {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: float 5s infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+    100% { transform: translateY(0) rotate(-5deg); }
+}
+
+/* Media query untuk handphone */
+@media screen and (max-width: 500px) {
+    .box { padding: 15px; font-size: 14px; }
+    .floating-img { width: 30%; min-width: 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <div class="tape"></div>
+    <h1>Assalamualaikum, Sayangku ❤️</h1>
+    <p>This web was specially made for you 🫶🏻</p>
+</div>
+
+<div class="box">
+    <div class="tape"></div>
+    <h2>Special letter for Azreen Azwani 💌</h2>
+    <p>
+        Hello babykuu, i know its not even one of our special day that make me 
+        write this letter, but it is what it is lah kann hahaha. 
+        First of all , i think there’s no words more suitable to said to you 
+        except “ THANK YOU SO MUCH SAYANGKU “ …., you already know what i mean kann ?? Hehe…. 
+        Thanksss sangat sangat untuk apa yang kamu buat, apa yang kamu bagi, apa yang kamu usahakan untuk 
+        saya on all this time. This whole 3 years will not be easy for me to face without kamu sayangg…. 
+        Iloveyouuu so much Nur Azreen Azwani binti Zainulhisham 🤍
+    </p>
+</div>
+
+<script>
+// Floating images
+const images = [
+    {src:'ff.jpeg', top:'5%', left:'75%', width: '25%', height: 'auto'},   
+    {src:'kk.jpeg', top:'70%', left:'75%', width: '25%', height: 'auto'}, 
+    {src:'ll.jpeg', top:'5%', left:'5%', width: '25%', height: 'auto'},    
+    {src:'zz.jpeg', top:'70%', left:'5%', width: '25%', height: 'auto'}   
+];
+
+images.forEach(img => {
+    const div = document.createElement('div');
+    div.className = 'floating-img';
+    div.style.backgroundImage = `url('${img.src}')`;
+    div.style.top = img.top;
+    div.style.left = img.left;
+    div.style.width = img.width;
+    div.style.height = img.height;
+    div.style.transform = `rotate(${Math.random()*10-5}deg)`;
+    document.body.appendChild(div);
+});
+
+// Floating emojis kecil
+const emojis = ['❤️','🤍','❤️','🤍'];
+for(let i=0; i<17; i++){
+    const em = document.createElement('div');
+    em.className = 'floating-emoji';
+    em.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    em.style.top = (10 + Math.random()*80) + '%';
+    em.style.left = (10 + Math.random()*90) + '%';
+    em.style.fontSize = (16 + Math.random()*12) + 'px';
+    document.body.appendChild(em);
+}
+</script>
+
+</body>
+</html>
